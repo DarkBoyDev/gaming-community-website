@@ -1,0 +1,1190 @@
+<!-- 
+****************************************
+*                25 / 26               *
+*               Only.Html              *
+*         Developer: Nissem            *
+****************************************
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Community</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff7700;
+            --secondary-color: #222;
+            --accent-color: #333;
+            --text-color: #fff;
+            --hover-color: #ff9900;
+            --card-bg: rgba(20, 20, 20, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #111;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: rgba(0, 0, 0, 0.8);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-image {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Glass Radio Navigation - Fixed */
+        .glass-radio-group {
+            --bg: rgba(255, 255, 255, 0.06);
+            --text: #e5e5e5;
+
+            display: flex;
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg);
+            border-radius: 1rem;
+            backdrop-filter: blur(12px);
+            box-shadow:
+                inset 1px 1px 4px rgba(255, 255, 255, 0.2),
+                inset -1px -1px 6px rgba(0, 0, 0, 0.3),
+                0 4px 12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            width: fit-content;
+            z-index: 99;
+        }
+
+        .glass-radio-group input {
+            display: none;
+        }
+
+        .glass-radio-group label {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 80px;
+            font-size: 14px;
+            padding: 0.8rem 1.6rem;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: var(--text);
+            position: relative;
+            z-index: 2;
+            transition: color 0.3s ease-in-out;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .glass-radio-group label:hover {
+            color: white;
+        }
+
+        .glass-radio-group input:checked + label {
+            color: #fff;
+        }
+
+        .glass-glider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: calc(100% / 6);
+            border-radius: 1rem;
+            z-index: 1;
+            transition:
+                transform 0.5s cubic-bezier(0.37, 1.95, 0.66, 0.56),
+                background 0.4s ease-in-out,
+                box-shadow 0.4s ease-in-out;
+        }
+
+        /* Home */
+        #glass-home:checked ~ .glass-glider {
+            transform: translateX(0%);
+            background: linear-gradient(135deg, #ff770055, #ff7700);
+            box-shadow:
+                0 0 18px rgba(255, 119, 0, 0.5),
+                0 0 10px rgba(255, 180, 120, 0.4) inset;
+        }
+
+        /* Rules */
+        #glass-rules:checked ~ .glass-glider {
+            transform: translateX(100%);
+            background: linear-gradient(135deg, #ffd70055, #ffcc00);
+            box-shadow:
+                0 0 18px rgba(255, 215, 0, 0.5),
+                0 0 10px rgba(255, 235, 150, 0.4) inset;
+        }
+
+        /* Shop */
+        #glass-shop:checked ~ .glass-glider {
+            transform: translateX(200%);
+            background: linear-gradient(135deg, #4CAF5055, #4CAF50);
+            box-shadow:
+                0 0 18px rgba(76, 175, 80, 0.5),
+                0 0 10px rgba(180, 255, 180, 0.4) inset;
+        }
+
+        /* Staff */
+        #glass-staff:checked ~ .glass-glider {
+            transform: translateX(300%);
+            background: linear-gradient(135deg, #d0e7ff55, #a0d8ff);
+            box-shadow:
+                0 0 18px rgba(160, 216, 255, 0.5),
+                0 0 10px rgba(200, 240, 255, 0.4) inset;
+        }
+
+        /* Launcher */
+        #glass-launcher:checked ~ .glass-glider {
+            transform: translateX(400%);
+            background: linear-gradient(135deg, #9d00ff55, #9d00ff);
+            box-shadow:
+                0 0 18px rgba(157, 0, 255, 0.5),
+                0 0 10px rgba(220, 150, 255, 0.4) inset;
+        }
+
+        /* Contact */
+        #glass-contact:checked ~ .glass-glider {
+            transform: translateX(500%);
+            background: linear-gradient(135deg, #ff000055, #ff0000);
+            box-shadow:
+                0 0 18px rgba(255, 0, 0, 0.5),
+                0 0 10px rgba(255, 150, 150, 0.4) inset;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 150px auto 30px;
+            padding: 0 20px;
+        }
+
+        /* Content Sections */
+        .content-section {
+            margin-bottom: 60px;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 119, 0, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .section-title {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 32px;
+            position: relative;
+            padding-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: white;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 40px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 119, 0, 0.2);
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-title {
+            font-size: 36px;
+            color: white;
+            margin-bottom: 20px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: #ddd;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        /* Orange Start Game Button */
+        .start-game-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            text-transform: uppercase;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 500;
+            color: #ffffff80;
+            text-shadow: none;
+            background: transparent;
+            cursor: pointer;
+            box-shadow: transparent;
+            border: 1px solid #ffffff80;
+            transition: 0.5s ease;
+            user-select: none;
+            font-family: 'Orbitron', sans-serif;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-game-btn:hover,
+        .start-game-btn:focus {
+            color: #ffffff;
+            background: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            text-shadow: 0 0 5px #ffffff, 0 0 10px #ffffff, 0 0 20px #ffffff;
+            box-shadow: 0 0 5px var(--primary-color), 0 0 20px var(--primary-color), 0 0 50px var(--primary-color),
+                0 0 100px var(--primary-color);
+        }
+
+        /* Rules Grid */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .rules-category {
+            background: rgba(40, 40, 40, 0.6);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 3px solid white;
+            backdrop-filter: blur(5px);
+        }
+
+        .rules-category h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .rule-item {
+            background-color: rgba(50, 50, 50, 0.5);
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .rule-name {
+            font-weight: bold;
+            color: white;
+            font-size: 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .rule-icon {
+            font-size: 18px;
+            width: 25px;
+            text-align: center;
+        }
+
+        .rule-meaning {
+            color: #ddd;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            text-align: right;
+        }
+
+        .rule-punishment {
+            color: black;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* Staff Section */
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .staff-member {
+            background-color: rgba(40, 40, 40, 0.6);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .staff-role {
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .staff-name {
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        /* Shop Section */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .shop-item {
+            background-color: rgba(40, 40, 40, 0.6);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            backdrop-filter: blur(5px);
+        }
+
+        .shop-item-image-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(26, 26, 26, 0.6);
+        }
+
+        .shop-item-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .shop-item-title {
+            font-size: 18px;
+            color: white;
+            margin-bottom: 15px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Green Buy Button */
+        .buy-button {
+            padding: 10px 20px;
+            text-transform: uppercase;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 500;
+            color: #ffffff80;
+            text-shadow: none;
+            background: transparent;
+            cursor: pointer;
+            box-shadow: transparent;
+            border: 1px solid #ffffff80;
+            transition: 0.5s ease;
+            user-select: none;
+            font-family: 'Orbitron', sans-serif;
+            margin-top: auto;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .buy-button:hover,
+        .buy-button:focus {
+            color: #ffffff;
+            background: #4CAF50;
+            border: 1px solid #4CAF50;
+            text-shadow: 0 0 5px #ffffff, 0 0 10px #ffffff, 0 0 20px #ffffff;
+            box-shadow: 0 0 5px #4CAF50, 0 0 20px #4CAF50, 0 0 50px #4CAF50,
+                0 0 100px #4CAF50;
+        }
+
+        /* Launcher Section */
+        .launcher-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .launcher-info {
+            text-align: center;
+            max-width: 700px;
+            margin-bottom: 15px;
+        }
+
+        .launcher-info h3 {
+            font-size: 28px;
+            color: white;
+            margin-bottom: 12px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .launcher-info p {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        /* Platform Selection */
+        .platform-selector {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+            gap: 15px;
+        }
+
+        .platform-btn {
+            width: 120px;
+            height: 120px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .platform-btn.active {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .platform-icon {
+            font-size: 32px;
+        }
+
+        /* Updated Coming Soon Button */
+        .new-coming-soon-btn {
+            position: relative;
+            background: #262626;
+            height: 64px;
+            width: 256px;
+            border: 2px solid #333;
+            text-align: left;
+            padding: 12px;
+            color: #f9fafb;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .new-coming-soon-btn:hover {
+            border-color: #fda4af;
+            color: #fda4af;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-thickness: 2px;
+        }
+
+        .new-coming-soon-btn::before {
+            content: '';
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            background: #8b5cf6;
+            border-radius: 50%;
+            right: 4px;
+            top: 4px;
+            z-index: 10;
+            filter: blur(16px);
+            transition: all 0.5s;
+        }
+
+        .new-coming-soon-btn:hover::before {
+            right: 48px;
+            bottom: -32px;
+            filter: blur(16px);
+            box-shadow: 20px 20px 20px 30px #a21caf;
+        }
+
+        .new-coming-soon-btn::after {
+            content: '';
+            position: absolute;
+            z-index: 10;
+            width: 80px;
+            height: 80px;
+            background: #fda4af;
+            border-radius: 50%;
+            right: 32px;
+            top: 12px;
+            filter: blur(16px);
+            transition: all 0.5s;
+        }
+
+        .new-coming-soon-btn:hover::after {
+            right: -32px;
+        }
+
+        /* Coming Soon Badge */
+        .soon-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #ff7700;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        /* Contacts Section */
+        .contacts-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .contact-item {
+            background-color: rgba(40, 40, 40, 0.6);
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .contact-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+
+        .contact-title {
+            font-size: 20px;
+            color: white;
+            margin-bottom: 15px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Updated Social Media Buttons */
+        .social-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Light Button Styles */
+        .light-button button.bt {
+            position: relative;
+            height: 120px;
+            display: flex;
+            align-items: flex-end;
+            outline: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 100px;
+        }
+
+        .light-button button.bt .button-holder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 80px;
+            width: 80px;
+            background-color: #0a0a0a;
+            border-radius: 5px;
+            color: #0f0f0f;
+            font-weight: 700;
+            transition: 300ms;
+            outline: #0f0f0f 2px solid;
+            outline-offset: 20;
+        }
+
+        .light-button button.bt .button-holder svg {
+            height: 35px;
+            fill: #0f0f0f;
+            transition: 300ms;
+        }
+
+        .light-button button.bt .light-holder {
+            position: absolute;
+            height: 120px;
+            width: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .light-button button.bt .light-holder .dot {
+            position: absolute;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            background-color: #0a0a0a;
+            border-radius: 10px;
+            z-index: 2;
+        }
+
+        .light-button button.bt .light-holder .light {
+            position: absolute;
+            top: 0;
+            width: 120px;
+            height: 120px;
+            clip-path: polygon(50% 0%, 25% 100%, 75% 100%);
+            background: transparent;
+        }
+
+        /* Discord Button */
+        .light-button.discord button.bt:hover .button-holder svg {
+            fill: rgba(88, 101, 242, 1);
+        }
+
+        .light-button.discord button.bt:hover .button-holder {
+            color: rgba(88, 101, 242, 1);
+            outline: rgba(88, 101, 242, 1) 2px solid;
+            outline-offset: 2px;
+        }
+
+        .light-button.discord button.bt:hover .light-holder .light {
+            background: rgb(255, 255, 255);
+            background: linear-gradient(
+                180deg,
+                rgba(88, 101, 242, 1) 0%,
+                rgba(255, 255, 255, 0) 75%,
+                rgba(255, 255, 255, 0) 100%
+            );
+        }
+
+        /* Instagram Button */
+        .light-button.instagram button.bt:hover .button-holder svg {
+            fill: rgb(201, 28, 85);
+        }
+
+        .light-button.instagram button.bt:hover .button-holder {
+            color: rgba(225, 48, 108, 1);
+            outline: rgba(225, 48, 108, 1) 2px solid;
+            outline-offset: 2px;
+        }
+
+        .light-button.instagram button.bt:hover .light-holder .light {
+            background: rgb(255, 255, 255);
+            background: linear-gradient(
+                180deg,
+                rgba(225, 48, 108, 1) 0%,
+                rgba(255, 255, 255, 0) 75%,
+                rgba(255, 255, 255, 0) 100%
+            );
+        }
+
+        /* YouTube Button */
+        .light-button.youtube button.bt:hover .button-holder svg {
+            fill: rgba(255, 0, 0, 1);
+        }
+
+        .light-button.youtube button.bt:hover .button-holder {
+            color: rgba(255, 0, 0, 1);
+            outline: rgba(255, 0, 0, 1) 2px solid;
+            outline-offset: 2px;
+        }
+
+        .light-button.youtube button.bt:hover .light-holder .light {
+            background: rgb(255, 255, 255);
+            background: linear-gradient(
+                180deg,
+                rgba(255, 0, 0, 1) 0%,
+                rgba(255, 255, 255, 0) 75%,
+                rgba(255, 255, 255, 0) 100%
+            );
+        }
+
+        /* TikTok Button */
+        .light-button.tiktok button.bt:hover .button-holder svg {
+            fill: rgb(255, 255, 255);
+        }
+
+        .light-button.tiktok button.bt:hover .button-holder {
+            color: rgb(243, 242, 242);
+            outline: rgb(255, 255, 255) 2px solid;
+            outline-offset: 2px;
+        }
+
+        .light-button.tiktok button.bt:hover .light-holder .light {
+            background: rgb(0, 0, 0);
+            background: linear-gradient(
+                180deg,
+                rgba(0, 0, 0, 1) 0%,
+                rgba(255, 255, 255, 0) 75%,
+                rgba(255, 255, 255, 0) 100%
+            );
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 40px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(192, 192, 192, 0.589);
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .footer-logo {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            margin: 0 auto 40px;
+        }
+
+        .footer-text {
+            font-family: Arial, sans-serif;
+            color: silver;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .rules-grid, .staff-grid, .contact-grid, .shop-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .glass-radio-group {
+                top: 70px;
+                max-width: 95%;
+            }
+            
+            .glass-radio-group label {
+                min-width: 60px;
+                font-size: 12px;
+                padding: 0.6rem 1rem;
+            }
+            
+            .main-content {
+                margin-top: 130px;
+            }
+            
+            .platform-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .hero-subtitle {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 26px;
+            }
+            
+            .content-section {
+                padding: 20px 15px;
+                margin-bottom: 40px;
+            }
+            
+            .hero-section {
+                padding: 40px 15px;
+                min-height: 350px;
+            }
+            
+            .platform-btn {
+                width: 110px;
+                height: 110px;
+            }
+            
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .logo-image {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .social-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .new-coming-soon-btn {
+                height: 56px;
+                width: 220px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .platform-btn {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .shop-item-image-container {
+                height: 180px;
+            }
+            
+            .content-section {
+                padding: 15px 10px;
+            }
+            
+            .hero-title {
+                font-size: 24px;
+            }
+            
+            .hero-subtitle {
+                font-size: 14px;
+            }
+            
+            .logo-text {
+                font-size: 18px;
+            }
+            
+            .logo-image {
+                width: 35px;
+                height: 35px;
+            }
+            
+            header {
+                padding: 10px 5%;
+            }
+            
+            .footer-logo {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .footer-text {
+                font-size: 12px;
+            }
+            
+            .glass-radio-group label {
+                min-width: 50px;
+                font-size: 10px;
+                padding: 0.5rem 0.8rem;
+            }
+            
+            .new-coming-soon-btn {
+                height: 48px;
+                width: 180px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-image"></div>
+            <div class="logo-text">GAMING COMMUNITY</div>
+        </div>
+    </header>
+
+    <!-- Glass Radio Navigation - Fixed -->
+    <div class="glass-radio-group">
+        <input type="radio" name="nav" id="glass-home" checked />
+        <label for="glass-home">Home</label>
+
+        <input type="radio" name="nav" id="glass-rules" />
+        <label for="glass-rules">Rules</label>
+
+        <input type="radio" name="nav" id="glass-shop" />
+        <label for="glass-shop">Shop</label>
+
+        <input type="radio" name="nav" id="glass-staff" />
+        <label for="glass-staff">Staff</label>
+
+        <input type="radio" name="nav" id="glass-launcher" />
+        <label for="glass-launcher">Launcher</label>
+
+        <input type="radio" name="nav" id="glass-contact" />
+        <label for="glass-contact">Contact</label>
+
+        <div class="glass-glider"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <h1 class="hero-title">Gaming Community Name</h1>
+            <p class="hero-subtitle">Your gaming community description goes here</p>
+            <button class="start-game-btn">Start Game</button>
+        </section>
+
+        <!-- Rules Section -->
+        <section id="rules" class="content-section">
+            <h2 class="section-title">Server Rules</h2>
+            <div class="rules-grid" id="rules-container">
+                <!-- Rules will be added here -->
+                <div class="rules-category">
+                    <h3><i class="fa-solid fa-comments rule-icon"></i> Chat & Communication</h3>
+                    <div class="rule-item">
+                        <div class="rule-name"><i class="fa-solid fa-comment rule-icon"></i> Rule Name</div>
+                        <div class="rule-meaning">Rule description goes here</div>
+                        <div class="rule-punishment">Punishment</div>
+                    </div>
+                    <!-- Add more rules as needed -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop Section -->
+        <section id="shop" class="content-section">
+            <h2 class="section-title">Premium Shop</h2>
+            <div class="shop-grid">
+                <!-- Shop items will be added here -->
+                <div class="shop-item">
+                    <div class="shop-item-image-container">
+                        <div class="shop-item-title">Item Image</div>
+                    </div>
+                    <h3 class="shop-item-title">Item Name</h3>
+                    <a href="#" class="buy-button">Buy</a>
+                </div>
+                <!-- Add more shop items as needed -->
+            </div>
+        </section>
+
+        <!-- Staff Section -->
+        <section id="staff" class="content-section">
+            <h2 class="section-title">Server Staff</h2>
+            <div class="staff-grid" id="staff-container">
+                <!-- Staff will be added here -->
+                <div class="staff-member">
+                    <div class="staff-role" style="background-color: #004a00">
+                        <i class="fa-solid fa-user rule-icon"></i> Staff Role
+                    </div>
+                    <div class="staff-name">Staff Name</div>
+                </div>
+                <!-- Add more staff members as needed -->
+            </div>
+        </section>
+
+        <!-- Launcher Section -->
+        <section id="launcher" class="content-section">
+            <h2 class="section-title">Game Launcher</h2>
+            <div class="launcher-container">
+                <div class="launcher-info">
+                    <h3>Install Our Launcher</h3>
+                    <p>Download information goes here</p>
+                </div>
+                
+                <!-- Platform Selection -->
+                <div class="platform-selector">
+                    <button class="platform-btn windows active" id="windows-btn">
+                        <i class="fab fa-windows platform-icon"></i>
+                        <span>Windows</span>
+                        <div class="soon-badge">Soon</div>
+                    </button>
+                    <button class="platform-btn android" id="android-btn">
+                        <i class="fab fa-android platform-icon"></i>
+                        <span>Android</span>
+                        <div class="soon-badge">Soon</div>
+                    </button>
+                </div>
+                
+                <!-- New Coming Soon Button -->
+                <button class="new-coming-soon-btn">
+                    Coming Soon
+                </button>
+            </div>
+        </section>
+
+        <!-- Contacts Section -->
+        <section id="contact" class="content-section">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contacts-container">
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="contact-title">Contact Name</div>
+                        <div class="social-buttons">
+                            <!-- Social media buttons will be added here -->
+                            <a href="#" class="light-button youtube" target="_blank">
+                                <button class="bt">
+                                    <div class="light-holder">
+                                        <div class="dot"></div>
+                                        <div class="light"></div>
+                                    </div>
+                                    <div class="button-holder">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img">
+                                            <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path>
+                                        </svg>
+                                        <p>YouTube</p>
+                                    </div>
+                                </button>
+                            </a>
+                            <!-- Add more social media buttons as needed -->
+                        </div>
+                    </div>
+                    <!-- Add more contact items as needed -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo"></div>
+        <p class="footer-text">
+            Gaming Community © 2025
+        </p>
+        <p class="footer-text">
+            All rights reserved
+        </p>
+    </footer>
+
+    <script>
+        // Platform selection
+        const windowsBtn = document.getElementById('windows-btn');
+        const androidBtn = document.getElementById('android-btn');
+        
+        windowsBtn.addEventListener('click', function() {
+            windowsBtn.classList.add('active');
+            androidBtn.classList.remove('active');
+        });
+        
+        androidBtn.addEventListener('click', function() {
+            androidBtn.classList.add('active');
+            windowsBtn.classList.remove('active');
+        });
+
+        // Initially show Windows as selected
+        windowsBtn.classList.add('active');
+
+        // Glass radio navigation functionality
+        const glassRadios = document.querySelectorAll('.glass-radio-group input');
+        glassRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                const targetId = this.id.replace('glass-', '');
+                const targetSection = document.getElementById(targetId);
+                
+                if (targetSection) {
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // "start game" button functionality
+        document.querySelector('.start-game-btn').addEventListener('click', function() {
+            window.scrollTo({
+                top: document.getElementById('launcher').offsetTop - 100,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
